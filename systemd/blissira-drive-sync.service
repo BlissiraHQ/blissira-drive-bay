@@ -1,0 +1,13 @@
+[Unit]
+Description=Blissira Drive Bay — Sync (AGENTICA) Local Drive Mount
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/blissira-mount-helper sync
+ExecStop=/usr/bin/fusermount3 -u "%h/Drives/Sync"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

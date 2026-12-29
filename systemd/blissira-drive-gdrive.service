@@ -1,0 +1,14 @@
+[Unit]
+Description=Blissira Drive Bay — Google Drive (rclone mount)
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/blissira-mount-helper gdrive
+ExecStop=/usr/bin/fusermount3 -u "%h/Drives/Google Drive"
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

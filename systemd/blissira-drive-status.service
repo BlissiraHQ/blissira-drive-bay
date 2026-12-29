@@ -1,0 +1,12 @@
+[Unit]
+Description=Blissira Drive Bay — Live Sync Status & Icon Telemetry Daemon
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/bin/blissira-drive-status --interval 5
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
