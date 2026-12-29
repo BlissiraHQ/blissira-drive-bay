@@ -42,6 +42,9 @@ cp "$REPO_DIR/scripts/blissira-drive-status.py" "$BIN_DIR/blissira-drive-status"
 chmod +x "$BIN_DIR/blissira-drive-status"
 cp "$REPO_DIR/scripts/mount-helper.sh" "$BIN_DIR/blissira-mount-helper"
 chmod +x "$BIN_DIR/blissira-mount-helper"
+cp "$REPO_DIR/scripts/sync-local-drives.sh" "$BIN_DIR/blissira-sync-local-drives"
+chmod +x "$BIN_DIR/blissira-sync-local-drives"
+"$BIN_DIR/blissira-sync-local-drives"
 
 # Generate SVG icons (synced=green, syncing=yellow, error=red)
 /usr/bin/python3 "$REPO_DIR/scripts/generate_icons.py" "$ICON_DIR"
