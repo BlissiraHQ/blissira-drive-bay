@@ -129,9 +129,15 @@ def check_syncthing(cfg: dict, prev_state: dict) -> dict:
             result["detail"] = db.get("error") or f"{local_errors} sync error(s)"
             return result
 
-        # Combine local need + remote peer need so syncing out to laptop also shows live progress
-        min_comp = 100.0
-        total_need_bytes = int(db.get("needBytes", 0))
+        # Combine local need + remote peer need so both upload and download show accurate %
+        global_bytes = int(db.get("globalBytes", 0))
+        local_need_bytes = int(db.get("needBytes", 0))
+        min_comp = (
+            100.0 * max(0, global_bytes - local_need_bytes) / global_bytes
+            if (global_bytes > 0 and local_need_bytes > 0)
+            else 100.0
+        )
+        total_need_bytes = local_need_bytes
         total_need_items = int(db.get("needTotalItems", 0))
 
         for did in connected_peers:
